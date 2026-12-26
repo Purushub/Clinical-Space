@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCIS Clinical Space Simulations — Anandi Moonshot × HMS MEDscience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-pill">CCIS × HMS MEDscience × MOONSHOT</div>
+        <div class="brand-titles">
+          <div class="title">Clinical Space Simulations — Anandi Moonshot</div>
+          <div class="sub">7-Day Immersion • Clinical ER • 3D Spine AI • Surgical Robotics • Ethics</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="xp-pill" title="Clinical simulation score">
+          🩺 <span id="xp-score">0</span> XP
+        </div>
+        <button id="sound-toggle" class="icon-btn">🔊 Monitor Audio</button>
+        <button id="voice-toggle" class="icon-btn" title="Have Dr. Aria read guidance aloud">🗣️ Voice: Off</button>
+        <button id="mentor-toggle" class="icon-btn">👩‍⚕️ 7-Day POA</button>
+        <button id="fullscreen-toggle" class="icon-btn" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="stage-nav-wrap">
+      <nav class="stage-nav" aria-label="Clinical Space Stages">
+        <button class="stage-tab active" data-stage="stage-1"><span class="step-num">1</span> Mission & Lab</button>
+        <button class="stage-tab" data-stage="stage-2"><span class="step-num">2</span> Explore: ER & 3D Spine</button>
+        <button class="stage-tab" data-stage="stage-3"><span class="step-num">3</span> Build: Endoscope & AI</button>
+        <button class="stage-tab" data-stage="stage-4"><span class="step-num">4</span> Build: Surgical Robot</button>
+        <button class="stage-tab" data-stage="stage-5"><span class="step-num">5</span> Showcase: Ethics & Pitch</button>
+      </nav>
+    </div>
+
+    <div id="mentor-drawer" class="mentor-drawer" hidden>
+      <div class="mentor-inner">
+        <div class="mentor-chip"><strong>HMS MEDscience × CCIS</strong>7 immersive days: AI, clinical simulations & ethics.</div>
+        <div class="mentor-chip"><strong>Days 1–2: Explore</strong>ER STAN vitals + neuro exam + 3D lumbar spine layers.</div>
+        <div class="mentor-chip"><strong>Days 3–5: Build</strong>Endoscopic tumour removal, AI vision & robotic arm teleop.</div>
+        <div class="mentor-chip"><strong>Days 6–7: Showcase</strong>Ethics guardrails + pitch to healthcare & AI mentors.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Animated Doctor Mentor Guide Bar -->
+  <div class="doctor-bar no-print">
+    <div class="doctor-card">
+      <div id="doctor-avatar" class="avatar-wrap" aria-hidden="true">
+        <img src="assets/doctor-avatar.jpg" alt="3D Doctor Mentor Avatar" />
+      </div>
+
+      <div class="doctor-speech">
+        <div class="doctor-name">
+          <span>Dr. Moonshot • HMS MEDscience Clinical Guide</span>
+          <span class="tag-teal" id="doc-stage-tag">Mission Briefing</span>
+        </div>
+        <p class="doctor-text" id="doc-speech-text">
+          Welcome to CCIS Clinical Space! Pick a station below or jump straight into Stage 2 to diagnose our ER patient.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <button id="doc-next-tip" class="btn-outline" style="font-size:0.78rem; padding:7px 12px;">💡 Next Tip</button>
+        <button id="doc-action-btn" class="btn-primary" style="font-size:0.78rem; padding:8px 14px;">Start ER Case →</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <!-- ==================== STAGE 1: MISSION, AVATAR HERO, 3 PILLARS & LAB ==================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="mentor-hero-panel">
+        <div class="doc-stage-box">
+          <div class="hero-bubble">👋 Hi CCIS! Need clinical guidance?</div>
+          <div class="orbit-badge orbit-1" title="Clinical Vitals">🩺</div>
+          <div class="orbit-badge orbit-2" title="Computer Vision AI">🧠</div>
+          <div class="orbit-badge orbit-3" title="Surgical Robotics">🤖</div>
+          <div class="orbit-badge orbit-4" title="Medical Ethics">⚖️</div>
+          <img class="doc-full-img" src="assets/doctor-avatar.jpg" alt="3D Doctor Avatar in Lab Coat" />
+          <button id="open-sketchfab-doc" class="icon-btn" style="margin-top:8px; font-size:0.76rem;">
+            🧬 Inspect 3D Doctor Model (Sketchfab)
+          </button>
+        </div>
+
+        <div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="tag-teal">FOR CCIS</span>
+            <span class="tag-cyan">HMS MEDscience × ANANDI MOONSHOT</span>
+          </div>
+          <h1 class="hero-title" style="margin-top:4px;">
+            7 immersive days. <span class="accent">1 clinical adventure.</span>
+          </h1>
+
+          <div class="station-list">
+            <button class="station-item featured" data-goto="stage-2">
+              <div class="station-icon">🩺</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.96rem;">Explore: ER Patient Case & 3D Spine</div>
+                <div style="font-size:0.78rem; color:var(--ink-muted);">STAN ECG vitals, MRI clues & ZygoteBody-style spine layers</div>
+              </div>
+              <span style="font-weight:800; color:var(--teal);">→</span>
+            </button>
+
+            <button class="station-item" data-goto="stage-3">
+              <div class="station-icon">🔬</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.96rem;">Build: 3D Endoscope & AI Tumour Vision</div>
+                <div style="font-size:0.78rem; color:var(--ink-muted);">Steer inside the spinal canal, dodge yellow nerves & toggle AI</div>
+              </div>
+              <span style="font-weight:800; color:var(--teal);">→</span>
+            </button>
+
+            <button class="station-item" data-goto="stage-4">
+              <div class="station-icon">🤖</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.96rem;">Build: 7-DOF Surgical Robot Teleoperation</div>
+                <div style="font-size:0.78rem; color:var(--ink-muted);">Control EndoWrist jaws with gamepad or keyboard</div>
+              </div>
+              <span style="font-weight:800; color:var(--teal);">→</span>
+            </button>
+
+            <button class="station-item" data-goto="stage-5">
+              <div class="station-icon">⚖️</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.96rem;">Showcase: Medical Ethics & Mentor Pitch</div>
+                <div style="font-size:0.78rem; color:var(--ink-muted);">AI safety dilemmas, quiz & 3-minute CCIS pitch card</div>
+              </div>
+              <span style="font-weight:800; color:var(--teal);">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Spine Phantom Rig Preview + Quick Stats -->
+      <div class="hero-grid">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="tag-cyan">Interactive 3D Lab Preview</span>
+            <h2 style="margin-top:8px;">Realistic Lumbar Spine & Surgical Probe</h2>
+            <div class="tiles-4" style="margin:14px 0;">
+              <div class="tile-box"><div class="val" style="color:var(--teal);">L3–L5</div><div class="lbl">Vertebral Arch</div></div>
+              <div class="tile-box"><div class="val" style="color:var(--gold);">Nerves</div><div class="lbl">Dura & Roots</div></div>
+              <div class="tile-box"><div class="val" style="color:var(--coral);">3 Mass</div><div class="lbl">Lobulated Tumours</div></div>
+              <div class="tile-box"><div class="val" style="color:var(--cyan);">7-DOF</div><div class="lbl">EndoWrist Rig</div></div>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="btn-primary" data-goto="stage-3">🔬 Enter Endoscope View</button>
+            <button class="btn-outline" data-goto="stage-2">🩻 Inspect Spine Layers</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" style="min-height: 320px;">
+          <div class="hud-top">
+            <span class="hud-pill">3D Surgical Spine Phantom • Drag to Orbit</span>
+            <span class="hud-pill" style="color:var(--gold);">L3–L5 + Nerve Cord</span>
+          </div>
+          <div id="hero-canvas-host" style="width:100%; height:320px;"></div>
+        </div>
+      </div>
+
+      <!-- 3 Program Pillars with Official Photos -->
+      <div id="pillars-grid" class="grid-3" style="margin-bottom:20px;"></div>
+
+      <!-- Compact Interactive 7-Day POA -->
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="margin-bottom:10px;">7-Day Program Roadmap (Click Any Day)</h3>
+        <div id="roadmap-strip" class="roadmap-row"></div>
+        <div id="roadmap-detail" style="background:var(--surface-2); border-radius:14px; padding:12px 14px; margin-top:6px; border:1px solid var(--border);"></div>
+      </div>
+
+      <!-- Lab Photo Gallery & Internet References -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Simulation Lab Gallery (Click to Zoom)</h3>
+          <div id="gallery-grid" class="grid-3"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Open Anatomy & Reference Links</h3>
+          <div id="resources-grid" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: EXPLORE — ER CASE & LAYERED 3D SPINE ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="split-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="tag-teal">Patient #CCIS-ER-04</span>
+            <span class="tag-coral">Symptom: Back pain + right leg numbness</span>
+          </div>
+          <h2 style="margin-top:8px;" id="case-patient-name">Aarav M., Age 16</h2>
+          <p id="case-complaint" style="color:var(--ink-muted); font-size:0.86rem; margin:4px 0 12px;"></p>
+
+          <!-- Clean Bedside ECG Monitor -->
+          <div style="background:#0f172a; border:2px solid #cbd5e1; border-radius:14px; padding:10px 12px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="mono" style="font-size:0.74rem; color:#5eead4;">STAN MONITOR • LEAD II ECG</span>
+              <span class="mono" style="font-size:0.74rem; color:#5eead4;">HR 88 • SpO₂ 99% • BP 118/76</span>
+            </div>
+            <canvas id="ecg-canvas" width="540" height="72" style="width:100%; height:72px; display:block;"></canvas>
+          </div>
+
+          <h4 style="font-size:0.88rem;">1. Run Diagnostic Tests</h4>
+          <div id="case-tests-row" class="cta-row" style="margin:8px 0;"></div>
+          <div id="case-test-output" class="terminal-log" style="min-height:70px; margin-bottom:14px;">
+            <div class="log-line info">Tap a test above to inspect clinical clues...</div>
+          </div>
+
+          <h4 style="font-size:0.88rem;">2. Select Diagnosis</h4>
+          <div id="case-diagnosis-list" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="canvas-stage tall">
+          <div class="hud-top">
+            <span class="hud-pill">3D Lumbar Spine • Peel Layers</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="icon-btn layer-btn active" data-layer="skin">🧍 Skin</button>
+              <button class="icon-btn layer-btn active" data-layer="skeleton">🩻 Ribs/Pelvis</button>
+              <button class="icon-btn layer-btn active" data-layer="nerves">⚡ Nerves</button>
+              <button class="icon-btn layer-btn active" data-layer="vessels">🩸 Vessels</button>
+              <button id="xray-toggle-btn" class="icon-btn">🦴 X-Ray</button>
+            </div>
+          </div>
+          <div id="anatomy-canvas-host" style="width:100%; height:460px;"></div>
+          <div class="hud-bottom">
+            <span class="hud-pill">Ivory = Vertebrae • <span style="color:var(--gold);">Yellow = Nerves</span> • <span style="color:var(--coral);">Lobulated = Tumours</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: BUILD — ENDOSCOPIC SURGERY & AI VISION ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="split-grid">
+        <div class="canvas-stage endoscope-dark tall" style="min-height: 490px;">
+          <div class="hud-top">
+            <span class="hud-pill">MOONSHOT | FORGE — Endoscope</span>
+            <div style="display:flex; gap:6px;">
+              <button id="ai-vision-btn" class="icon-btn">🤖 AI Vision: OFF</button>
+              <button id="endo-reset-btn" class="icon-btn">↺ Reset</button>
+            </div>
+          </div>
+
+          <div id="endo-canvas-host" style="width:100%; height:490px;"></div>
+          <div id="endo-vignette" class="endoscope-vignette"></div>
+          <div id="endo-bleeding" class="bleeding-overlay"></div>
+          <canvas id="ai-overlay-canvas"></canvas>
+
+          <div class="hud-bottom">
+            <span class="hud-pill" id="endo-status-pill">Tumours Left: 3 • Nerve Touches: 0</span>
+            <span class="hud-pill" style="color:var(--gold);">⚠️ Avoid yellow nerve!</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag-cyan">Surgeon Console</span>
+          <h2 style="margin-top:6px;">Steer, Spot & Resect</h2>
+          <p style="font-size:0.82rem; color:var(--ink-muted); margin:4px 0 10px;">
+            Steer (D-pad / <code>WASD</code>+<code>Q/E</code>) • Click lobulated tumours • Toggle <strong>AI Vision</strong>!
+          </p>
+
+          <div style="background:var(--surface-2); padding:12px; border-radius:14px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <strong style="font-size:0.8rem;">Camera Control</strong>
+                <div class="dpad" style="margin-top:6px;">
+                  <span></span><button data-endo="0,0.12,0">▲</button><span></span>
+                  <button data-endo="-0.14,0,0">◀</button><button data-endo="0,0,-0.16" title="Deeper">IN</button><button data-endo="0.14,0,0">▶</button>
+                  <span></span><button data-endo="0,-0.12,0">▼</button><button data-endo="0,0,0.16" title="Back">OUT</button>
+                </div>
+              </div>
+
+              <div style="flex:1; min-width:160px;">
+                <strong style="font-size:0.8rem;">Clinical Difficulty</strong>
+                <label style="display:flex; gap:8px; align-items:center; margin-top:6px; font-size:0.82rem; cursor:pointer;"><input id="diff-dim" type="checkbox" /> Dim Light</label>
+                <label style="display:flex; gap:8px; align-items:center; margin-top:5px; font-size:0.82rem; cursor:pointer;"><input id="diff-bleed" type="checkbox" /> Bleeding</label>
+                <label style="display:flex; gap:8px; align-items:center; margin-top:5px; font-size:0.82rem; cursor:pointer;"><input id="diff-sticky" type="checkbox" /> Sticky Tumour</label>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-2); padding:10px 12px; border-radius:14px; margin-bottom:10px;">
+            <label style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+              <span>AI Training Frames:</span>
+              <span id="ai-samples-val" class="mono" style="color:var(--teal);">150 labelled</span>
+            </label>
+            <input id="ai-samples-slider" type="range" min="20" max="200" step="10" value="150" style="width:100%; accent-color:var(--teal); margin-top:4px;" />
+          </div>
+
+          <div class="terminal-log" id="endo-log">
+            <div class="log-line info">Endoscope live • Remove 3 tumours safely.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: BUILD — 3D SURGICAL ROBOT ARM ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="split-grid">
+        <div class="canvas-stage tall">
+          <div class="hud-top">
+            <span class="hud-pill">7-DOF Surgical Robot • Drag Orbit</span>
+            <button id="robot-reset-btn" class="icon-btn">↺ Reset</button>
+          </div>
+          <div id="robot-canvas-host" style="width:100%; height:455px;"></div>
+          <div class="hud-bottom">
+            <span class="hud-pill" id="robot-status-pill">Extracted: 0 / 3 • Tip turns Gold when locked on tumour</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag-coral">Teleoperation Console</span>
+          <h2 style="margin-top:6px;">Gamepad Extraction</h2>
+          <p style="font-size:0.82rem; color:var(--ink-muted); margin:4px 0 10px;">
+            Steer with pad, keyboard (<code>WASD</code>+<code>I/K</code>), or USB controller → Press <strong>EXTRACT</strong> when tip turns Gold!
+          </p>
+
+          <div class="gamepad-shell" style="margin-bottom:12px;">
+            <div>
+              <div style="font-size:0.7rem; color:var(--ink-muted); margin-bottom:6px; text-align:center;">YAW & SHOULDER</div>
+              <div class="dpad">
+                <span></span><button data-rob="0,0.08,0">▲</button><span></span>
+                <button data-rob="0.09,0,0">◀</button><span></span><button data-rob="-0.09,0,0">▶</button>
+                <span></span><button data-rob="0,-0.08,0">▼</button><span></span>
+              </div>
+            </div>
+
+            <div style="text-align:center;">
+              <button id="robot-grab-btn" class="btn-primary" style="border-radius:999px; padding:13px 16px;">
+                ✂️ EXTRACT<br/><span style="font-size:0.68rem; opacity:0.9;">(Space / X)</span>
+              </button>
+            </div>
+
+            <div>
+              <div style="font-size:0.7rem; color:var(--ink-muted); margin-bottom:6px; text-align:center;">ELBOW DEPTH</div>
+              <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+                <button class="icon-btn" data-rob="0,0,0.08" style="width:112px; justify-content:center;">⬆ Raise</button>
+                <button class="icon-btn" data-rob="0,0,-0.08" style="width:112px; justify-content:center;">⬇ Lower</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tiles-4" style="margin-bottom:10px;">
+            <div class="tile-box"><div class="val mono" id="rob-yaw">0.00</div><div class="lbl">Yaw</div></div>
+            <div class="tile-box"><div class="val mono" id="rob-sh">-0.25</div><div class="lbl">Shoulder</div></div>
+            <div class="tile-box"><div class="val mono" id="rob-el">-0.25</div><div class="lbl">Elbow</div></div>
+            <div class="tile-box"><div class="val" id="rob-count" style="color:var(--teal);">0 / 3</div><div class="lbl">Cleared</div></div>
+          </div>
+
+          <div class="terminal-log" id="robot-log">
+            <div class="log-line info">EndoWrist ready • Align tip over a tumour bead.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: SHOWCASE — ETHICS, PITCH & QUIZ ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="tag-gold">Medical Ethics Lab</span>
+          <h2 style="margin-top:6px; margin-bottom:10px;">Clinical AI Dilemmas</h2>
+          <div id="ethics-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2>CCIS Clinical Quiz</h2>
+            <span id="quiz-progress-pill" class="hud-pill">Q 1 / 5</span>
+          </div>
+          <div id="quiz-host"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <span class="tag-teal">CCIS Showcase • Pitch & Connect</span>
+            <h2 style="margin-top:4px;">Med-Tech Pitch Card</h2>
+          </div>
+          <div class="no-print" style="display:flex; gap:10px; align-items:center;">
+            <span id="pitch-timer-readout" class="mono" style="font-size:1.3rem; font-weight:800; color:var(--teal);">03:00</span>
+            <button id="pitch-timer-btn" class="btn-primary">▶ Start 3m Timer</button>
+            <button id="pitch-print-btn" class="btn-indigo">🖨️ Print</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label style="font-size:0.78rem; font-weight:700;">Solution Name</label>
+            <input id="p-name" type="text" value="SpineGuard AI — CCIS Team" style="margin:4px 0 8px;" />
+            <label style="font-size:0.78rem; font-weight:700;">Clinical Need</label>
+            <textarea id="p-need">Spot low-contrast lumbar spinal tumours while protecting spinal nerve roots.</textarea>
+          </div>
+          <div>
+            <label style="font-size:0.78rem; font-weight:700;">AI + Robotics Design</label>
+            <textarea id="p-tech">Endoscope vision trained across dim & bleeding views + 7-DOF robotic extraction.</textarea>
+            <label style="font-size:0.78rem; font-weight:700; display:block; margin-top:8px;">Ethics Guardrail</label>
+            <input id="p-ethics" type="text" value="Human-in-the-loop confirmation, de-identified footage, nerve-proximity lock." />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modal-title">Preview</h3>
+        <button id="modal-close" class="icon-btn">✕ Close</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
