@@ -1,13 +1,13 @@
-// Clinical Space Simulations Data — Anandi Moonshot Program × Harvard Medical School MEDscience
+// Clinical Space Simulations Data — CCIS × Harvard Medical School MEDscience
 // Built for CCIS
 
 export const PROGRAM_META = {
-  title: "Anandi Moonshot Program — Clinical Space Simulations",
-  collaboration: "In collaboration with Harvard Medical School MEDscience Program & Moonshot",
+  title: "CCIS Clinical Space Simulations — HMS MEDscience Program",
+  collaboration: "In collaboration with Harvard Medical School MEDscience Program",
   audience: "CCIS Experiential Learning • 7 Immersive Days",
   tagline: "7 immersive days. 1 transformative experience.",
   summary:
-    "In 7 days, students explore AI, clinical simulations, and ethics with HMS MEDscience team, Moonshot, and Anandi mentors."
+    "In 7 days, students explore AI, clinical simulations, and ethics with HMS MEDscience and CCIS clinical mentors."
 };
 
 export const PILLARS = [
@@ -16,8 +16,8 @@ export const PILLARS = [
     badge: "EXPLORE",
     title: "Dive into real medicine",
     desc: "Assess symptoms and connect anatomy with treatment in patient cases and robotic surgery practice.",
-    img: "https://framerusercontent.com/images/kJomuJbgHeNswYw83G0Q0bRaQU.jpg?width=1536&height=1024",
-    alt: "Students in scrubs gather around a patient-simulation mannequin on a hospital training bed",
+    img: "assets/pillars/explore-clinical.jpg",
+    alt: "Students in teal scrubs gather around a patient-simulation mannequin on a hospital training bed",
     goto: "stage-2"
   },
   {
@@ -25,7 +25,7 @@ export const PILLARS = [
     badge: "BUILD",
     title: "Build with AI & robotics",
     desc: "Train computer-vision models, code surgical robots, and design innovative med-tech solutions.",
-    img: "https://framerusercontent.com/images/vu06kpQIEA1IA6V3XRvJYdOxgY.jpg?width=2000&height=1333",
+    img: "assets/pillars/build-robotics.jpg",
     alt: "Gloved student hands guiding a surgical robotics instrument over a draped table",
     goto: "stage-3"
   },
@@ -34,8 +34,8 @@ export const PILLARS = [
     badge: "SHOWCASE",
     title: "Pitch & connect",
     desc: "Meet healthcare & AI entrepreneurs, refine your project, and pitch to mentors from the industry.",
-    img: "https://framerusercontent.com/images/Qgn9HClUDDeroVuhCzNb1wsudo.jpg?width=2000&height=1333",
-    alt: "A student pitches her project with a microphone while peers and mentors listen",
+    img: "assets/pillars/showcase-pitch.jpg",
+    alt: "A student pitches a med-tech robotics project with a microphone while peers and mentors listen",
     goto: "stage-5"
   }
 ];
@@ -47,17 +47,14 @@ export const SEVEN_DAY_ROADMAP = [
   { day: "Day 4", phase: "Build", title: "Train Computer Vision on Spine Tumours", detail: "Annotate surgical endoscope frames and train an AI detector ('AI: On') to highlight hidden tumours in real time." },
   { day: "Day 5", phase: "Build", title: "Code & Teleoperate the Surgical Robot Arm", detail: "Control multi-axis robotic surgical arms with gamepad/code over the spine training box for precision extraction." },
   { day: "Day 6", phase: "Showcase", title: "Medical AI Ethics & Med-Tech Prototyping", detail: "Debate algorithmic bias, surgeon-in-the-loop safety, privacy, and refine your team's prototype & evidence." },
-  { day: "Day 7", phase: "Showcase", title: "CCIS Demo Day & Industry Mentor Pitch", detail: "Pitch your clinical AI & robotics solution to healthcare founders, HMS MEDscience & Moonshot mentors." }
+  { day: "Day 7", phase: "Showcase", title: "CCIS Demo Day & Industry Mentor Pitch", detail: "Pitch your clinical AI & robotics solution to healthcare founders and HMS MEDscience mentors." }
 ];
 
 export const GALLERY_SHOTS = [
-  { file: "assets/gallery/day3-robot-spine.png", title: "Day 3: Surgical Robot & Spine Rig", caption: "Multi-axis robotic probe positioned over the 3-vertebrae spine training box." },
-  { file: "assets/gallery/endoscope-sim.png", title: "Endoscopic Simulation ('Where Do Tumours Hide?')", caption: "Steer the endoscope, spot grey tumours near healthy tissue, and never touch the yellow nerve!" },
-  { file: "assets/gallery/spine-tumour-modelling.png", title: "Physical Spine Tumour Modelling", caption: "Students placing simulated orange tumour beads around vertebrae before endoscopic removal." },
-  { file: "assets/gallery/ai-vision-forge.png", title: "Moonshot Forge: AI Vision Tumour Detector", caption: "Team-trained computer vision model outlining tumours and anatomy live inside the endoscope feed." },
-  { file: "assets/gallery/gamepad-teleop.png", title: "Gamepad Teleoperation Practice", caption: "Using a precision controller to steer the robotic instrument over the draped surgical table." },
-  { file: "assets/gallery/mentor-robot-coaching.png", title: "Mentor-Guided Robotics Calibration", caption: "Collaborating with mentors to calibrate robot arm angles and endoscope depth." },
-  { file: "assets/gallery/workshop-team.png", title: "CCIS Clinical Innovation Studio", caption: "Student teams collaborating across scrubs, laptops, and surgical hardware." }
+  { file: "assets/gallery/robot-spine-rig.jpg", title: "Day 3: Surgical Robot & Spine Rig", caption: "Multi-axis robotic probe positioned over the 3-vertebrae spine training box." },
+  { file: "assets/gallery/endoscope-sim.jpg", title: "Endoscopic Simulation ('Where Do Tumours Hide?')", caption: "Steer the endoscope, spot grey tumours near healthy tissue, and never touch the yellow nerve!" },
+  { file: "assets/gallery/spine-tumour-modelling.jpg", title: "Physical Spine Tumour Modelling", caption: "Placing simulated coral-orange tumour beads around vertebrae before endoscopic removal." },
+  { file: "assets/gallery/ai-vision-teleop.jpg", title: "AI Vision & Gamepad Teleoperation", caption: "Real-time AI bounding boxes tracking tumours & nerves alongside robotic controller teleoperation." }
 ];
 
 export const PATIENT_CASE = {
